@@ -1,0 +1,28 @@
+name: CITATION.cff & README Check
+
+on:
+  push:
+    branches: [ $default-branch ]
+  pull_request:
+    branches: [ $default-branch ]
+
+permissions:
+  contents: read
+
+jobs:
+  metadata-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify required root files exist
+        run: |
+          test -s README.md || (echo "Error: README.md is missing or empty" && exit 1)
+          test -s LICENSE || (echo "Error: LICENSE file is missing" && exit 1)
+          test -s CITATION.cff || (echo "Error: CITATION.cff is missing" && exit 1)
+
+      - name: Validate CITATION.cff schema
+        uses: citation-file-format/cffconvert-github-action@v2.0.0
+        with:
+          args: --validate

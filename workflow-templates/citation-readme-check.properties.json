@@ -1,0 +1,6 @@
+{
+  "name": "DISCRYPT Citation & README Check",
+  "description": "Verifies README.md, LICENSE, and validates CITATION.cff schema compliance.",
+  "iconName": "verified",
+  "categories": ["Continuous integration"]
+}

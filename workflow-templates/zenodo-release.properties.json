@@ -1,0 +1,6 @@
+{
+  "name": "DISCRYPT Zenodo Release Check",
+  "description": "Validates CITATION.cff version alignment on GitHub releases for Zenodo DOI archiving.",
+  "iconName": "archive",
+  "categories": ["Deployment"]
+}

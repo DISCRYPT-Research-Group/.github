@@ -1,0 +1,34 @@
+name: Documentation Build
+
+on:
+  push:
+    branches: [ $default-branch ]
+  pull_request:
+    branches: [ $default-branch ]
+
+permissions:
+  contents: read
+
+jobs:
+  build-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build MkDocs documentation
+        if: hashFiles('mkdocs.yml') != ''
+        run: |
+          pip install mkdocs mkdocs-material
+          mkdocs build --strict
+
+      - name: Build Sphinx documentation
+        if: hashFiles('docs/conf.py') != ''
+        run: |
+          pip install sphinx
+          sphinx-build -W -b html docs docs/_build/html

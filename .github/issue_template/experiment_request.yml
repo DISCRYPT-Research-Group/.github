@@ -1,0 +1,38 @@
+name: Experiment Request
+description: Propose or track a reproducible computational experiment, benchmark, or ablation study
+title: "[Experiment]: "
+labels: ["experiment"]
+body:
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Research Hypothesis
+      description: State the falsifiable claim or research question this experiment tests.
+      placeholder: "e.g., Incorporating gradient clipping with threshold C=1.0 reduces membership inference AUC below 0.55 with <2% accuracy drop."
+    validations:
+      required: true
+  - type: textarea
+    id: dataset
+    attributes:
+      label: Dataset & Preprocessing
+      description: Specify dataset name, version/snapshot hash, split strategy, and preprocessing pipeline.
+    validations:
+      required: true
+  - type: textarea
+    id: parameters
+    attributes:
+      label: Parameters, Baselines & Environment
+      description: List model/protocol hyperparameters, baselines, random seeds, and target compute (e.g., UAB cluster GPU node).
+      placeholder: |
+        - Seeds: [42, 123, 456]
+        - Baselines: FedAvg, DP-FedAvg
+        - Compute: 1x A100 (40GB), estimated runtime 4h
+    validations:
+      required: true
+  - type: textarea
+    id: expected-outcome
+    attributes:
+      label: Expected Outcome & Evaluation Metrics
+      description: Define primary metrics, tables/figures to generate, and success criteria.
+    validations:
+      required: true

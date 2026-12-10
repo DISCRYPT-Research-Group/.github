@@ -1,0 +1,23 @@
+name: Question
+description: Ask a specific question about repository setup, usage, or paper reproducibility
+title: "[Question]: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For open-ended research discussions, please consider using **GitHub Discussions** first. Use this form for repository-specific technical questions.
+  - type: textarea
+    id: question
+    attributes:
+      label: Your Question
+      description: What would you like clarified?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context & What You Tried
+      description: Link relevant files, paper sections, or commands you have already checked.
+    validations:
+      required: true

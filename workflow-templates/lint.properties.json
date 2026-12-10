@@ -1,0 +1,6 @@
+{
+  "name": "DISCRYPT Lint & Format Check",
+  "description": "Runs Ruff (Python linting/formatting) and yamllint on pushes and pull requests.",
+  "iconName": "checklist",
+  "categories": ["Python", "Continuous integration"]
+}

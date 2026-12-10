@@ -1,0 +1,44 @@
+name: Data Request
+description: Request access to a benchmark dataset, blockchain trace, or preprocessed artifact
+title: "[Data Request]: "
+labels: ["data"]
+body:
+  - type: input
+    id: dataset-name
+    attributes:
+      label: Dataset or Artifact Name
+      description: Name of the dataset, paper reference, or Zenodo/repository identifier.
+    validations:
+      required: true
+  - type: dropdown
+    id: affiliation
+    attributes:
+      label: Requester Affiliation
+      options:
+        - DISCRYPT / UAB Lab Member
+        - CYBERCAT Partner Researcher
+        - External Academic Researcher
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: Intended Research Purpose
+      description: Briefly describe the project, thesis (TFG/TFM/PhD), or reproduction study using this data.
+    validations:
+      required: true
+  - type: textarea
+    id: format-scope
+    attributes:
+      label: Required Format & Scope
+      description: Specify file format (Parquet, CSV, JSONL), time window, or subset required.
+  - type: checkboxes
+    id: compliance
+    attributes:
+      label: Data Governance Acknowledgement
+      options:
+        - label: I will use this dataset strictly for non-commercial academic research and cite the associated publication.
+          required: true
+        - label: I will not redistribute restricted or raw deanonymization datasets without written approval.
+          required: true

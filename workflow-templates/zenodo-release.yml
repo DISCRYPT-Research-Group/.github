@@ -1,0 +1,39 @@
+name: Zenodo Release Archive
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  zenodo-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout tagged release
+        uses: actions/checkout@v4
+
+      - name: Validate CITATION.cff before archiving
+        uses: citation-file-format/cffconvert-github-action@v2.0.0
+        with:
+          args: --validate
+
+      - name: Verify release tag matches CITATION.cff version
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          CFF_VERSION=$(grep -E '^version:' CITATION.cff | awk '{print $2}' | tr -d '"' | tr -d "'")
+          echo "Release tag: $TAG_VERSION | CITATION.cff version: $CFF_VERSION"
+          if [ "$TAG_VERSION" != "$CFF_VERSION" ]; then
+            echo "Error: Release tag ($TAG_VERSION) does not match CITATION.cff version ($CFF_VERSION)."
+            exit 1
+          fi
+
+      - name: Trigger Zenodo webhook (if configured)
+        if: secrets.ZENODO_WEBHOOK_URL != ''
+        env:
+          ZENODO_WEBHOOK_URL: ${{ secrets.ZENODO_WEBHOOK_URL }}
+        run: |
+          curl -fsSL -X POST "$ZENODO_WEBHOOK_URL" \
+            -H "Content-Type: application/json" \
+            -d "{\"repository\":\"${{ github.repository }}\",\"tag\":\"${{ github.ref_name }}\"}"

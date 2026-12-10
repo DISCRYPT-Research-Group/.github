@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: GitHub Discussions (General Q&A & Research Ideas)
+    url: https://github.com/orgs/DISCRYPT-Research-Group/discussions
+    about: Ask open-ended questions, discuss papers, or propose collaborations with the DISCRYPT team.
+  - name: Security Vulnerability Disclosure
+    url: https://www.discrypt.cat/contact/
+    about: Do not open public issues for cryptographic flaws. Report vulnerabilities privately to info@discrypt.cat.
