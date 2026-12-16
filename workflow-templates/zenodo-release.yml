@@ -1,4 +1,7 @@
-name: Zenodo Release Archive
+# Archiving and DOI minting are done by Zenodo's own GitHub integration once the
+# repository is enabled at https://zenodo.org/account/settings/github/.
+# This workflow only checks the release metadata.
+name: Zenodo Release Check
 
 on:
   release:
@@ -8,14 +11,14 @@ permissions:
   contents: read
 
 jobs:
-  zenodo-publish:
+  release-metadata:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout tagged release
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Validate CITATION.cff before archiving
-        uses: citation-file-format/cffconvert-github-action@v2.0.0
+      - name: Validate CITATION.cff for the release
+        uses: citation-file-format/cffconvert-github-action@4cf11baa70a673bfdf9dad0acc7ee33b3f4b6084 # 2.0.0
         with:
           args: --validate
 
@@ -28,12 +31,3 @@ jobs:
             echo "Error: Release tag ($TAG_VERSION) does not match CITATION.cff version ($CFF_VERSION)."
             exit 1
           fi
-
-      - name: Trigger Zenodo webhook (if configured)
-        if: secrets.ZENODO_WEBHOOK_URL != ''
-        env:
-          ZENODO_WEBHOOK_URL: ${{ secrets.ZENODO_WEBHOOK_URL }}
-        run: |
-          curl -fsSL -X POST "$ZENODO_WEBHOOK_URL" \
-            -H "Content-Type: application/json" \
-            -d "{\"repository\":\"${{ github.repository }}\",\"tag\":\"${{ github.ref_name }}\"}"
