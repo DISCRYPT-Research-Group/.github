@@ -4,7 +4,7 @@ Thank you for contributing to our research software, datasets, and benchmarks. P
 
 ## 1. Branching Workflow
 
-`main` is protected across all repositories. Never push directly to `main`.
+Treat `main` as protected in every repository, including those where GitHub does not enforce it yet. Never push directly to `main`.
 
 1. Sync your local `main` branch (`git checkout main && git pull origin main`).
 2. Create a descriptive branch from `main`:
@@ -39,6 +39,14 @@ Examples:
 
 ## 4. Review Expectations
 
-* **Code Owners:** Pull requests automatically request review from `@DISCRYPT-Research-Group/phd-researchers` (and `@DISCRYPT-Research-Group/admins` for `.github/` workflow changes) via `.github/CODEOWNERS`.
+* **Code Owners:** Each repository defines its own `.github/CODEOWNERS` (it is not inherited from this repository). Research repositories normally list `@DISCRYPT-Research-Group/researchers`, plus `@DISCRYPT-Research-Group/admins` for `.github/` workflow changes.
 * **Turnaround:** Reviewers aim to provide initial feedback within **3–5 working days**.
 * **Approval:** At least one Code Owner approval and green status checks are required before merging into `main`.
+* **Merging:** Use **Squash and merge** with a Conventional Commits title, then delete the branch.
+
+## 5. Further Reading
+
+* [GitHub guide](https://github.com/DISCRYPT-Research-Group/.github/blob/main/docs/GITHUB_GUIDE.md): account setup and the day-to-day workflow
+* [Repository standards](https://github.com/DISCRYPT-Research-Group/.github/blob/main/docs/REPOSITORY_STANDARDS.md): naming, structure, README, licensing, labels
+* [Data and reproducibility](https://github.com/DISCRYPT-Research-Group/.github/blob/main/docs/DATA_AND_REPRODUCIBILITY.md): secrets, personal data, large files, anonymous review, DOIs
+* [Roles](https://github.com/DISCRYPT-Research-Group/.github/blob/main/docs/roles.md): who can do what, and what maintainers are responsible for
