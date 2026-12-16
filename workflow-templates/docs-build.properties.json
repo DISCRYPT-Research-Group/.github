@@ -1,6 +1,6 @@
 {
   "name": "DISCRYPT Documentation Build",
   "description": "Validates strict MkDocs or Sphinx documentation builds on pull requests.",
-  "iconName": "book",
+  "iconName": "octicon book",
   "categories": ["Documentation"]
 }
