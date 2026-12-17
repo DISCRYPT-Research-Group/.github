@@ -1,0 +1,9 @@
+version: 2
+updates:
+  # Keeps the pinned action versions in the starter workflows current.
+  - package-ecosystem: github-actions
+    directory: /workflow-templates
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci

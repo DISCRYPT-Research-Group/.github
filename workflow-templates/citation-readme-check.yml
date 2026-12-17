@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Verify required root files exist
         run: |
@@ -23,6 +23,6 @@ jobs:
           test -s CITATION.cff || (echo "Error: CITATION.cff is missing" && exit 1)
 
       - name: Validate CITATION.cff schema
-        uses: citation-file-format/cffconvert-github-action@v2.0.0
+        uses: citation-file-format/cffconvert-github-action@4cf11baa70a673bfdf9dad0acc7ee33b3f4b6084 # 2.0.0
         with:
           args: --validate
