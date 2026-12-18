@@ -14,7 +14,7 @@
   <a href="https://www.discrypt.cat/">Website</a> •
   <a href="https://www.discrypt.cat/publications/">Publications</a> •
   <a href="https://www.discrypt.cat/libraries/">Projects</a> •
-  <a href="https://www.discrypt.cat/teams/">Team</a> •
+  <a href="https://www.discrypt.cat/team/">Team</a> •
   <a href="https://www.discrypt.cat/blogs/">Blog</a> •
   <a href="https://www.discrypt.cat/contact/">Contact</a>
 </p>
@@ -36,9 +36,9 @@ We combine theoretical foundations with practical software implementations to ad
 
 ## Projects & Research Networks
 
-* **[DANGER](https://www.discrypt.cat/libraries/):** Cybersecurity frameworks addressing crypto-transaction tracking, data security, IoT device security analysis, and 5G network protection.
-* **[SECURING](https://www.discrypt.cat/libraries/):** Sustainable user privacy and distributed privacy-preserving community-based crowdsensing in IoT environments.
-* **[CYBERCAT](https://cybercat.cat/en) & [CiberSec+](https://www.discrypt.cat/libraries/):** Active members of Catalonia's R&D&I cybersecurity network and the Spanish national research network on cybersecurity and privacy.
+* **[DANGER](https://proyectodanger.es/):** Cybersecurity frameworks addressing crypto-transaction tracking, data security, IoT device security analysis, and 5G network protection.
+* **[SECURING](https://crises-deim.urv.cat/securing/):** Sustainable user privacy and distributed privacy-preserving community-based crowdsensing in IoT environments.
+* **[CYBERCAT](https://cybercat.cat/en) & [CiberSec+](https://senda.uab.cat/cibersecplus.html):** Active members of Catalonia's R&D&I cybersecurity network and the Spanish national research network on cybersecurity and privacy.
 
 ## Open Science & Reproducibility
 
